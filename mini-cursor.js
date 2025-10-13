@@ -19,7 +19,7 @@ if (!heraSecret) {
 
 // #region LLM:call
 async function callLLM(payload) {
-  const response = await fetch("https://api.ccl/6/amazon/bedrock/proxy", {
+  const response = await fetch("https://api.ccl/6/dev~amazon/bedrock/proxy", {
     method: "POST",
     body: JSON.stringify({
       apiVersion: "1.0",
