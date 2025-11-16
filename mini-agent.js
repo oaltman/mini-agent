@@ -62,7 +62,7 @@ const TOOL_DEFINITIONS = [
 		handler: () => {
 			const root = process.cwd();
 			const files = fs.readdirSync(root, { withFileTypes: true })
-				.filter((e) => !e.isSymbolicLink() && !e.isDirectory() && !e.name.startsWith("."))
+				.filter((e) => !e.isDirectory() && !e.name.startsWith("."))
 				.map((e) => e.name);
 			return { files };
 		},
@@ -135,12 +135,8 @@ async function run() {
 			const text = llmResponse?.content?.trim() || null;
 			const toolCalls = llmResponse?.tool_calls || [];
 			const assistantMsg = { role: "assistant", content: text };
-			if (text) {
-				console.log(`${bold('assistant> ')}${text}`);
-			}
-			if (toolCalls.length > 0) {
-				assistantMsg.tool_calls = toolCalls;
-			}
+			if (text) { console.log(`${bold('assistant> ')}${text}`); }
+			if (toolCalls.length > 0) { assistantMsg.tool_calls = toolCalls; }
 			messages.push(assistantMsg);
 			if (!toolCalls.length) {
 				break; // Break the loop if no tool calls are needed
