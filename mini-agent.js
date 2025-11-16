@@ -61,17 +61,10 @@ const TOOL_DEFINITIONS = [
 		},
 		handler: () => {
 			const root = process.cwd();
-			const out = [];
-			const entries = fs.readdirSync(root, { withFileTypes: true });
-			for (const e of entries) {
-				// Only include files (not directories or symlinks)
-				if (e.isSymbolicLink()) continue;
-				if (e.isDirectory()) continue;
-				// skip hidden files (starting with a dot)
-				if (e.name.startsWith(".")) continue;
-				out.push(e.name);
-			}
-			return { files: out };
+			const files = fs.readdirSync(root, { withFileTypes: true })
+				.filter((e) => !e.isSymbolicLink() && !e.isDirectory() && !e.name.startsWith("."))
+				.map((e) => e.name);
+			return { files };
 		},
 	},
 	{
