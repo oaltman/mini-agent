@@ -2,9 +2,9 @@
 const fs = require("fs");
 const path = require("path");
 const readline = require("readline");
-const openaiKey = process.env.OPEN_AI_KEY;
+const openaiKey = process.env.OPENAI_API_KEY;
 if (!openaiKey) {
-	console.error("OPEN_AI_KEY not set in environment");
+	console.error("OPENAI_API_KEY not set in environment");
 	process.exit(1);
 }
 
